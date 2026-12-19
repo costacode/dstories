@@ -1098,7 +1098,7 @@ body:has(.hero) {
 	padding-bottom: 50rem;
 
 	@media (min-width: $width-medium) {
-		padding-bottom: 0;
+		padding-bottom: 8rem;
 		max-height: 80vh;
 	}
 
