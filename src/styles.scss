@@ -275,11 +275,16 @@ body {
 			// Selected Work card text shouldn't inherit the bio paragraph's
 			// large indent/font-size set above, which clears the floated photo.
 			.selected-work {
-				.work-detail {
+				.work-description {
 					padding-left: 0;
+					font-size: 1.6rem;
 
 					@media only screen and (min-width: $width-medium) {
 						padding-left: 0;
+					}
+
+					@media only screen and (min-width: $width-xxlarge2) {
+						font-size: 1.8rem;
 					}
 				}
 
@@ -293,14 +298,6 @@ body {
 
 					@media only screen and (min-width: $width-xxlarge2) {
 						font-size: 1.5rem;
-					}
-				}
-
-				.work-detail {
-					font-size: 1.6rem;
-
-					@media only screen and (min-width: $width-xxlarge2) {
-						font-size: 1.8rem;
 					}
 				}
 			}
@@ -1113,11 +1110,11 @@ body:has(.hero) {
 .work-grid {
 	display: grid;
 	grid-template-columns: 1fr;
-	gap: 3rem;
+	gap: 4rem;
 
 	@media (min-width: $width-medium) {
 		grid-template-columns: repeat(2, 1fr);
-		gap: 4rem;
+		gap: 8rem;
 	}
 }
 
@@ -1133,6 +1130,7 @@ body:has(.hero) {
 
 		img {
 			width: 100%;
+			height: auto;
 			aspect-ratio: 16 / 10;
 			object-fit: cover;
 			transition: transform 0.4s ease-in-out;
@@ -1165,31 +1163,11 @@ body:has(.hero) {
 		margin-bottom: 0.8rem;
 	}
 
-	.work-details {
-		margin: 0;
-	}
-
-	.work-detail {
+	.work-description {
 		font-size: 1.6rem;
 		max-width: none;
 		padding-left: 0;
-
-		& + .work-detail {
-			margin-top: 0.8rem;
-		}
-
-		dt {
-			font-weight: var(--ff-semi-bold);
-			text-transform: uppercase;
-			font-size: 1.2rem;
-			letter-spacing: 0.04em;
-			color: var(--clr-heading);
-			margin-bottom: 0.2rem;
-		}
-
-		dd {
-			margin: 0;
-		}
+		margin: 0;
 	}
 }
 

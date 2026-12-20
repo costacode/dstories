@@ -6,14 +6,12 @@ import work02 from "../images/work02.jpg";
 /**
  * "Selected Work" section — a two-column grid of project previews.
  * Replace the placeholder entries below with real projects:
- * image, name, stack, challenge, solution and result for each one.
+ * image, name, stack and description for each one.
  */
 interface Project {
 	name: string;
 	stack: string;
-	challenge: string;
-	solution: string;
-	result: string;
+	description: string;
 	image: ImageMetadata | string;
 	url?: string;
 }
@@ -21,19 +19,15 @@ interface Project {
 const projects: Project[] = [
 	{
 		name: "Dance in Conversation",
-		stack: "Astro · TypeScript · Vanilla JavaScript · CSS · Markdown",
-		challenge: "Migrate a dance-industry publication off WordPress onto something faster and cheaper to run, while keeping a handful of genuinely dynamic features: a contact form, and a private event planner the owner uses internally.",
-		solution: "Rebuilt the site as a fully static Astro site, with blog content authored in Markdown and validated via typed content collections. Styling is a hand-built CSS design system driven by a golden-ratio modular scale rather than a utility framework, keeping the codebase small and dependency-light.",
-		result: "The rhythm of the layout itself echoes the site's subject: proportion, breath, relation. It is a site whose pacing, proportion and tone are themselves a small rehearsal of the practice it's advertising: arriving, listening, meeting.",
+		stack: "TECH STACK: Astro · TypeScript · Vanilla JavaScript · CSS · Markdown",
+		description: "I rebuilt Dance in Conversation from WordPress into a lightweight Astro website, while giving the project a visual language of its own. Through a bespoke CSS design system, I explored rhythm, proportion and space, bringing something of the experience of conscious movement into the writing and design itself.",
 		image: work01,
 		url: "https://www.danceinconversation.co.uk/",
 	},
 	{
 		name: "Audiffred",
-		stack: "Astro · Tailwind CSS · Sass · TypeScript · Markdown",
-		challenge: "The website needed to bring together three distinct professional disciplines while remaining easy to navigate, quick to load and simple to maintain. It also had to support a growing collection of published articles and rich media.",
-		solution: "The site uses Astro’s content collections and static rendering for page structure, articles and portfolio data. Tailwind CSS and Sass provide a consistent responsive design system, and Astro’s image and sitemap integrations improve media handling and discoverability.",
-		result: "The result is a cohesive, search-friendly portfolio with clear content pathways for project management, journalism and voice-over services. The build is lightweight and easy to update, while the component-based design gives each page a consistent visual identity and responsive behaviour across devices.",
+		stack: "TECH STACK: Astro · Tailwind CSS · Sass · TypeScript · Markdown",
+		description: "I developed a flexible Astro website that gives project management, journalism and voice-over their own space while bringing them together within a coherent visual identity. The customised design and content structure accommodate articles and rich media, with a responsive interface that keeps the experience consistent, clear and easy to maintain.",
 		image: work02,
 		url: "https://www.audiffred.com/",
 	},
@@ -72,20 +66,7 @@ const projects: Project[] = [
 					<div class="work-info">
 						<h3 class="work-name">{project.name}</h3>
 						<p class="work-stack">{project.stack}</p>
-						<dl class="work-details">
-							<div class="work-detail">
-								<dt>Challenge</dt>
-								<dd>{project.challenge}</dd>
-							</div>
-							<div class="work-detail">
-								<dt>Solution</dt>
-								<dd>{project.solution}</dd>
-							</div>
-							<div class="work-detail">
-								<dt>Result</dt>
-								<dd>{project.result}</dd>
-							</div>
-						</dl>
+						<p class="work-description">{project.description}</p>
 					</div>
 				</article>
 			))
