@@ -271,6 +271,35 @@ body {
 					font-size: 2.4rem;
 				}
 			}
+
+			// Selected Work card text shouldn't inherit the bio paragraph's
+			// large indent/font-size set above, which clears the floated photo.
+			.selected-work {
+				.work-stack,
+				.work-desc {
+					padding-left: 0;
+
+					@media only screen and (min-width: $width-medium) {
+						padding-left: 0;
+					}
+				}
+
+				.work-stack {
+					font-size: 1.3rem;
+
+					@media only screen and (min-width: $width-xxlarge2) {
+						font-size: 1.5rem;
+					}
+				}
+
+				.work-desc {
+					font-size: 1.6rem;
+
+					@media only screen and (min-width: $width-xxlarge2) {
+						font-size: 1.8rem;
+					}
+				}
+			}
 		}
 
 		&.about {
@@ -1029,7 +1058,9 @@ body:has(.hero) {
 		@media (min-width: $width-medium) {
 			padding-top: 2rem;
 			padding-left: 16rem;
-			padding-bottom: 2rem;
+			// Extra breathing room so the last line can clear the decorative
+			// flower illustration at the bottom when scrolled all the way down.
+			padding-bottom: 10rem;
 			animation: fade 3s linear forwards;
 			animation-timing-function: ease-in;
 		}
@@ -1060,6 +1091,80 @@ body:has(.hero) {
 				opacity: 1;
 			}
 		}
+	}
+}
+
+// SELECTED WORK
+
+.selected-work {
+	clear: both;
+	margin: 4rem 0 2rem;
+
+	h2 {
+		font-size: 2.6rem;
+		margin-bottom: 2rem;
+	}
+}
+
+.work-grid {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 3rem;
+
+	@media (min-width: $width-medium) {
+		grid-template-columns: repeat(2, 1fr);
+		gap: 4rem;
+	}
+}
+
+.work-item {
+	display: flex;
+	flex-direction: column;
+
+	.work-shot {
+		display: block;
+		border-radius: 8px;
+		overflow: hidden;
+		box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+
+		img {
+			width: 100%;
+			aspect-ratio: 16 / 10;
+			object-fit: cover;
+			transition: transform 0.4s ease-in-out;
+		}
+
+		&:hover img {
+			transform: scale(1.03);
+		}
+	}
+
+	.work-info {
+		padding-top: 1.2rem;
+	}
+
+	.work-name {
+		font-size: 2rem;
+		margin-bottom: 0.4rem;
+	}
+
+	.work-stack {
+		display: inline-block;
+		font-size: 1.3rem;
+		font-weight: var(--ff-semi-bold);
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+		color: var(--clr-heading);
+		background-color: var(--clr-white-rgba-80);
+		padding: 0.3rem 1rem;
+		border-radius: 999px;
+		margin-bottom: 0.8rem;
+	}
+
+	.work-desc {
+		font-size: 1.6rem;
+		max-width: none;
+		padding-left: 0;
 	}
 }
 

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title">
+	<title id="title">Website screenshot placeholder</title>
+	<rect width="1600" height="1000" fill="#e9ecec" />
+	<rect width="1600" height="64" fill="#d7dcdb" />
+	<circle cx="40" cy="32" r="10" fill="#c7dd3b" />
+	<circle cx="72" cy="32" r="10" fill="#b7bcba" />
+	<circle cx="104" cy="32" r="10" fill="#b7bcba" />
+	<rect x="160" y="18" width="700" height="28" rx="14" fill="#f4f6f5" />
+	<rect x="140" y="140" width="420" height="40" rx="4" fill="#c7dd3b" />
+	<rect x="140" y="220" width="620" height="20" rx="4" fill="#c4c9c8" />
+	<rect x="140" y="256" width="560" height="20" rx="4" fill="#c4c9c8" />
+	<rect x="140" y="292" width="480" height="20" rx="4" fill="#c4c9c8" />
+	<rect x="140" y="360" width="200" height="56" rx="8" fill="#2c91c3" />
+	<rect x="140" y="480" width="430" height="440" rx="8" fill="#d7dcdb" />
+	<rect x="610" y="480" width="430" height="440" rx="8" fill="#d7dcdb" />
+	<rect x="1080" y="480" width="380" height="440" rx="8" fill="#d7dcdb" />
+</svg>

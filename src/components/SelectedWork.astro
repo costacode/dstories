@@ -1,0 +1,75 @@
+---
+/**
+ * "Selected Work" section — a two-column grid of project previews.
+ * Replace the placeholder entries below with real projects:
+ * image, name, stack and description for each one.
+ */
+interface Project {
+	name: string;
+	stack: string;
+	description: string;
+	image: string;
+	url?: string;
+}
+
+const projects: Project[] = [
+	{
+		name: "Dance in Conversation",
+		stack: "WordPress",
+		description: "What the business does, and a short note on your contribution.",
+		image: "/images/work-placeholder.svg",
+		url: "#",
+	},
+	{
+		name: "Ieva Kelpsaite",
+		stack: "Squarespace",
+		description: "What the business does, and a short note on your contribution.",
+		image: "/images/work-placeholder.svg",
+		url: "#",
+	},
+	{
+		name: "Audiffred",
+		stack: "Astro",
+		description: "What the business does, and a short note on your contribution.",
+		image: "/images/work-placeholder.svg",
+		url: "#",
+	},
+	{
+		name: "Stania",
+		stack: "Custom HTML/CSS/JS",
+		description: "What the business does, and a short note on your contribution.",
+		image: "/images/work-placeholder.svg",
+		url: "#",
+	},
+];
+---
+
+<section class="selected-work">
+	<h2>Selected Work</h2>
+	<div class="work-grid">
+		{
+			projects.map((project) => (
+				<article class="work-item">
+					<a
+						class="work-shot"
+						href={project.url}
+						target="_blank"
+						rel="noreferrer"
+						aria-label={`Visit ${project.name}`}
+					>
+						<img
+							src={project.image}
+							alt={`${project.name} homepage screenshot`}
+							loading="lazy"
+						/>
+					</a>
+					<div class="work-info">
+						<h3 class="work-name">{project.name}</h3>
+						<p class="work-stack">{project.stack}</p>
+						<p class="work-desc">{project.description}</p>
+					</div>
+				</article>
+			))
+		}
+	</div>
+</section>
