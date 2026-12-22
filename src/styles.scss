@@ -244,6 +244,18 @@ body {
 	height: 100vh;
 	overflow: hidden;
 
+	// The homepage hero now carries extra copy that doesn't fit a fixed,
+	// non-scrolling 100vh viewport on smaller screens, so let it grow and
+	// let the page scroll there. Larger screens (where the hero becomes a
+	// row) keep the original fixed, non-scrolling splash behaviour.
+	&:has(.hero-copy) {
+		@media (max-width: $width-large - 1px) {
+			height: auto;
+			min-height: 100vh;
+			overflow: visible;
+		}
+	}
+
 	&.page {
 		display: flex;
 		background-color: var(--clr-green-400);
@@ -503,6 +515,100 @@ a:active {
 		opacity: 0;
 		height: 0;
 		width: 0;
+	}
+}
+
+.hero-copy {
+	// It's a sibling of .hero inside .grid-core (a grid container), so
+	// without an explicit placement it would auto-place into a free grid
+	// cell next to the logo/intro on tablet-ish widths (grid-template-columns
+	// is just "auto", so a negative line like -1 resolves against that single
+	// explicit column, not the implicit ones .hero creates). Forcing it onto
+	// row 2 keeps it below .hero in normal flow instead.
+	grid-row: 2;
+	max-width: 44rem;
+	margin: 0 auto;
+	padding: 0 2rem;
+	text-align: left;
+
+	h2 {
+		margin-bottom: 1.6rem;
+		font-size: 2.4rem;
+	}
+
+	p {
+		margin-bottom: 1.4rem;
+		font-size: 1.6rem;
+		line-height: 1.6;
+	}
+
+	@media (min-width: $width-large) {
+		// Pinned independently to the left of the viewport so it never
+		// shares layout with (or nudges) the logo/intro, which stay centred
+		// exactly as before. The tree illustration (.lottie-container) is
+		// anchored to the right and its visible canopy starts at roughly
+		// `100vw - 1097px`; the width below is clamped to that available
+		// gap (minus a safety margin) so the copy never sits under it.
+		// The top/max-height keep it clear of the decorative flower border
+		// that sits along the bottom of the viewport. Type is a little
+		// tighter here so the whole block fits without scrolling on common
+		// laptop/desktop sizes; it scrolls internally as a fallback on
+		// smaller or narrower screens.
+		position: fixed;
+		left: 2rem;
+		top: 8vh;
+		width: clamp(15rem, calc(100vw - 1150px), 46rem);
+		max-height: 68vh;
+		overflow-y: auto;
+		padding: 0;
+		z-index: 10;
+		scrollbar-width: none;
+		-ms-overflow-style: none;
+
+		&::-webkit-scrollbar {
+			width: 0;
+			background: transparent;
+		}
+
+		h2 {
+			margin-bottom: 1rem;
+			font-size: 2.4rem;
+		}
+
+		p {
+			margin-bottom: 0.8rem;
+			font-size: 1.4rem;
+			line-height: 1.4;
+		}
+	}
+
+	@media (min-width: $width-xxlarge) {
+		width: clamp(15rem, calc(100vw - 1150px), 54rem);
+
+		h2 {
+			font-size: 2.8rem;
+		}
+
+		p {
+			font-size: 1.6rem;
+		}
+	}
+}
+
+.hero-cta {
+	display: inline-block;
+	margin-top: 0.4rem;
+	padding: 1.2rem 2.8rem;
+	border: 2px solid hsl(88, 92%, 24%);
+	border-radius: 1rem 4rem 4rem 4rem;
+	background: hsl(48, 29%, 97%);
+	color: var(--clr-heading);
+	font-weight: var(--ff-bold);
+	text-align: center;
+	transition: background-color 0.2s ease-in-out;
+
+	&:hover {
+		background: hsl(68, 70%, 55%);
 	}
 }
 
