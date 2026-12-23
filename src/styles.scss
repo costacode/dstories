@@ -538,6 +538,10 @@ a:active {
 	}
 }
 
+.about-cta {
+	text-align: right;
+}
+
 /* // hide text until typescript font is present */
 /* .wf-loading .branding-intro {
 	font-family: "facitweb", tahoma, sans-serif;
@@ -1131,7 +1135,20 @@ body:has(.hero) {
 
 .selected-work {
 	clear: both;
+	max-width: 100ch;
 	margin: 4rem 0 2rem;
+
+	// `max-width: 100ch` is relative to this element's own font-size, so it
+	// must follow the same font-size breakpoints as the bio paragraphs above
+	// for the section to end at the same point on the right. Child elements
+	// below set their own explicit font-size, so their appearance is unaffected.
+	@media (min-width: $width-medium) {
+		font-size: 2rem;
+	}
+
+	@media (min-width: $width-xxlarge2) {
+		font-size: 2.4rem;
+	}
 
 	h2 {
 		font-size: 2.6rem;
